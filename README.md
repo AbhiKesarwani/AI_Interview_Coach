@@ -174,16 +174,11 @@ CARTESIA_API_KEY=your_key
 ---
 
 ## 📸 Screenshots
+<img width="1866" height="905" alt="image" src="https://github.com/user-attachments/assets/befbde21-7f3c-4fb9-b2b5-d9ed90f42bec" />  
 
-Add screenshots here.
+<img width="1852" height="900" alt="image" src="https://github.com/user-attachments/assets/e34b340a-a6f5-4efd-b47f-03f1d5cd8e7d" />
 
-Examples:
-
-* Home Screen
-* Resume Upload
-* Live Interview
-* AI Speaking
-* Conversation Flow
+<img width="1885" height="911" alt="image" src="https://github.com/user-attachments/assets/80174680-4d49-4525-a786-fd612e9ed49e" />
 
 ---
 
