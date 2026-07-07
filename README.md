@@ -184,7 +184,7 @@ CARTESIA_API_KEY=your_key
 
 ## 🎥 Demo Video
 
-Add your YouTube or Google Drive demo link here.
+Link:- https://www.linkedin.com/posts/abhinav-kesarwani_ai-machinelearning-generativeai-activity-7480226681929154560-0qpu?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEIUa9IB1N78githf0Fv8-dUSg7-hw3D9hI
 
 ---
 
