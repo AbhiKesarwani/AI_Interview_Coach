@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-screen="setup">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Coach — Practice. Prepare. Perform.</title>
+  <meta name="description" content="AI-powered technical interview coach. Practice real interviews with an AI interviewer tailored to your job description. Get hired faster." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+  <!-- ===================================================================
+       SCREEN 1 — SETUP (Split Layout)
+  =================================================================== -->
+  <div id="screen-setup" class="screen screen-setup">
+
+    <!-- Left Branding Panel -->
+    <div class="setup-left">
+      <div class="setup-left-inner">
+
+        <!-- Logo -->
+        <div class="setup-brand">
+          <div class="setup-brand-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="13" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="14" cy="14" r="8" fill="rgba(99,102,241,0.15)" stroke="#818CF8" stroke-width="1"/>
+              <circle cx="14" cy="14" r="3.5" fill="#6366F1"/>
+              <line x1="14" y1="1" x2="14" y2="6" stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="14" y1="22" x2="14" y2="27" stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="1" y1="14" x2="6" y2="14" stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="22" y1="14" x2="27" y2="14" stroke="#6366F1" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="setup-brand-name">AI Interview Coach</span>
+        </div>
+
+        <!-- Tagline -->
+        <div class="setup-hero">
+          <h1 class="setup-tagline">
+            Practice.<br/>Prepare.<br/>
+            <span class="setup-tagline-accent">Perform.</span>
+          </h1>
+          <p class="setup-subtitle">
+            AI-powered mock interviews tailored to your exact job description. Real questions, real feedback, real confidence.
+          </p>
+        </div>
+
+        <!-- Feature bullets -->
+        <ul class="setup-features">
+          <li class="setup-feature">
+            <span class="setup-feature-icon">⚡</span>
+            <span>JD-specific questions in seconds</span>
+          </li>
+          <li class="setup-feature">
+            <span class="setup-feature-icon">🎙️</span>
+            <span>Voice-to-voice AI interviewer</span>
+          </li>
+          <li class="setup-feature">
+            <span class="setup-feature-icon">📊</span>
+            <span>Real-time transcript & tracking</span>
+          </li>
+          <li class="setup-feature">
+            <span class="setup-feature-icon">🔒</span>
+            <span>Private & secure sessions</span>
+          </li>
+        </ul>
+
+        <!-- Powered by badge -->
+        <div class="setup-powered">
+          <span class="setup-powered-dot"></span>
+          Powered by Pipecat AI
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right Setup Card Panel -->
+    <div class="setup-right">
+      <div class="setup-card">
+        <div class="setup-card-header">
+          <h2 class="setup-card-title">Configure Your Interview</h2>
+          <p class="setup-card-subtitle">Fill in the details below to start your personalised session.</p>
+        </div>
+
+        <div class="setup-form">
+
+          <!-- Row 1: Job Role + Interview Style -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="job-role-input" class="form-label">Job Role</label>
+              <input
+                type="text"
+                id="job-role-input"
+                class="form-input"
+                placeholder="e.g. Senior Backend Engineer"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-field">
+              <label for="bot-nature-select" class="form-label">Interview Style</label>
+              <div class="select-wrapper">
+                <select id="bot-nature-select" class="form-select">
+                  <option value="friendly">😊 Friendly — Warm &amp; Encouraging</option>
+                  <option value="decent" selected>🤝 Professional — Balanced &amp; Fair</option>
+                  <option value="strict">🎯 Strict — Rigorous &amp; Challenging</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Duration chips -->
+          <div class="form-field">
+            <label class="form-label">Interview Duration</label>
+            <div class="duration-chips">
+              <button type="button" class="duration-chip" data-duration="15">15 min</button>
+              <button type="button" class="duration-chip active" data-duration="30">30 min</button>
+              <button type="button" class="duration-chip" data-duration="45">45 min</button>
+              <button type="button" class="duration-chip" data-duration="60">60 min</button>
+            </div>
+          </div>
+
+          <!-- Row 3: Job Description -->
+          <div class="form-field">
+            <label for="jd-textarea" class="form-label">
+              Job Description <span class="form-required">required</span>
+            </label>
+            <textarea
+              id="jd-textarea"
+              class="form-textarea"
+              placeholder="Paste the full job description here. The AI will tailor every question to the role requirements. Minimum 50 characters."
+              rows="5"
+            ></textarea>
+            <span id="jd-char-count" class="form-hint">0 characters</span>
+          </div>
+
+          <!-- Row 4: Resume Upload (optional) -->
+          <div class="form-field">
+            <label class="form-label">
+              Resume <span class="form-optional">optional</span>
+            </label>
+            <label id="resume-drop-zone" class="resume-dropzone" for="resume-file-input">
+              <span class="resume-dropzone-icon">📄</span>
+              <span class="resume-dropzone-text">Drop your resume here or <span class="resume-dropzone-link">browse</span></span>
+              <span class="resume-dropzone-hint">PDF, DOC, DOCX — up to 5MB</span>
+              <input type="file" id="resume-file-input" class="resume-file-input" accept=".pdf,.doc,.docx" />
+            </label>
+            <span id="resume-filename" class="resume-filename"></span>
+          </div>
+
+          <!-- Start Button -->
+          <button id="start-interview-btn" class="start-btn">
+            <span class="start-btn-text">Start Interview</span>
+            <svg class="start-btn-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <p class="setup-disclaimer">
+            🎙️ Your microphone will be requested when the interview begins.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================================================================
+       SCREEN 2 — LOADING
+  =================================================================== -->
+  <div id="screen-loading" class="screen screen-loading">
+    <div class="loading-wrapper">
+
+      <!-- Circular AI Loader -->
+      <div class="loading-loader">
+        <svg class="loading-ring" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="loader-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#818CF8" />
+            </linearGradient>
+          </defs>
+          <circle class="loading-ring-track" cx="60" cy="60" r="52" />
+          <circle class="loading-ring-fill" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="loading-loader-inner">
+          <div class="loading-ai-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="10" fill="rgba(99,102,241,0.2)" stroke="#6366F1" stroke-width="1.5"/>
+              <circle cx="18" cy="18" r="4" fill="#818CF8"/>
+              <circle cx="18" cy="8" r="2" fill="#6366F1" opacity="0.7"/>
+              <circle cx="18" cy="28" r="2" fill="#6366F1" opacity="0.7"/>
+              <circle cx="8"  cy="18" r="2" fill="#6366F1" opacity="0.7"/>
+              <circle cx="28" cy="18" r="2" fill="#6366F1" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="loading-title">Preparing Your Interview</h2>
+      <p class="loading-subtitle">Setting up a personalised session just for you…</p>
+
+      <!-- Animated checklist -->
+      <ul class="loading-steps" id="loading-steps">
+        <li class="loading-step" id="lstep-1">
+          <span class="loading-step-icon">⏳</span>
+          <span class="loading-step-text">Loading Job Description</span>
+        </li>
+        <li class="loading-step" id="lstep-2">
+          <span class="loading-step-icon">⏳</span>
+          <span class="loading-step-text">Building Interview Plan</span>
+        </li>
+        <li class="loading-step" id="lstep-3">
+          <span class="loading-step-icon">⏳</span>
+          <span class="loading-step-text">Selecting Relevant Questions</span>
+        </li>
+        <li class="loading-step" id="lstep-4">
+          <span class="loading-step-icon">⏳</span>
+          <span class="loading-step-text">AI Interviewer Joining…</span>
+        </li>
+      </ul>
+
+      <!-- Countdown -->
+      <div id="loading-countdown" class="loading-countdown"></div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SCREEN 3 — INTERVIEW
+  =================================================================== -->
+  <div id="screen-interview" class="screen screen-interview">
+
+    <!-- Top bar — clean minimal -->
+    <header class="interview-topbar">
+      <div class="interview-topbar-left">
+        <div class="interview-brand">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="14" cy="14" r="8" fill="rgba(99,102,241,0.15)" stroke="#818CF8" stroke-width="1"/>
+            <circle cx="14" cy="14" r="3.5" fill="#6366F1"/>
+          </svg>
+          <span class="interview-brand-name">AI Interview Coach</span>
+        </div>
+      </div>
+      <div class="interview-topbar-center">
+        <div class="topbar-live-group">
+          <span class="live-dot"></span>
+          <span class="live-text">Live</span>
+          <span class="topbar-sep">·</span>
+          <span id="stage-label" class="stage-label">Introduction</span>
+        </div>
+      </div>
+      <div class="interview-topbar-right">
+        <div class="topbar-timer">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 4.5V8l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span id="time-remaining" class="time-remaining">30:00</span>
+        </div>
+        <button id="end-interview-btn" class="end-btn">End Interview</button>
+      </div>
+    </header>
+
+    <!-- JD Drawer backdrop + panel -->
+    <div id="jd-backdrop" class="jd-backdrop"></div>
+    <aside id="jd-drawer" class="jd-drawer">
+      <div class="jd-drawer-header">
+        <h3>Job Description</h3>
+        <button id="jd-close-btn" class="jd-close-btn" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="jd-drawer-content" class="jd-drawer-content"></div>
+    </aside>
+
+    <!-- Main interview body: 75/25 -->
+    <div class="interview-body">
+
+      <!-- LEFT (75%) — Unified interviewer panel -->
+      <div class="interview-left">
+        <div class="interviewer-panel">
+
+          <!-- Image fills the majority of the panel -->
+          <div class="interviewer-img-wrapper" id="bot-video-container">
+            <img id="interviewer-img-greeting"  src="/src/assets/1.png"        alt="Interviewer greeting"  class="interviewer-img active" data-state="greeting"  />
+            <img id="interviewer-img-listening" src="/src/assets/2.png"        alt="Interviewer listening" class="interviewer-img"        data-state="listening" />
+            <img id="interviewer-img-speaking"  src="/src/assets/3.png"        alt="Interviewer speaking"  class="interviewer-img"        data-state="speaking"  />
+            <img id="interviewer-img-thinking"  src="/src/assets/4.png"        alt="Interviewer thinking"  class="interviewer-img"        data-state="thinking"  />
+            <img id="interviewer-img-smiling"   src="/src/assets/5.png"        alt="Interviewer smiling"   class="interviewer-img"        data-state="smiling"   />
+            <img id="interviewer-img-asking"    src="/src/assets/6.png"        alt="Interviewer asking"    class="interviewer-img"        data-state="asking"    />
+            <img id="interviewer-img-waiting"   src="/src/assets/7.png"        alt="Interviewer waiting"   class="interviewer-img"        data-state="waiting"   />
+            <img id="interviewer-img-complete"  src="/src/assets/8%20(2).png"  alt="Interview complete"    class="interviewer-img"        data-state="complete"  />
+
+            <!-- Video-call style overlay at bottom of image -->
+            <div class="interviewer-overlay">
+              <div class="overlay-left">
+                <span class="overlay-name">Alex · AI Interviewer</span>
+                <span id="interviewer-state-badge" class="interviewer-state-badge state-greeting">Greeting</span>
+              </div>
+              <button id="view-jd-btn" class="overlay-jd-btn" title="View Job Description">
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 2h10M2 5h10M2 8h7M2 11h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                View JD
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Question strip — seamlessly below image -->
+          <div class="question-strip" id="question-card">
+            <div class="question-strip-accent"></div>
+            <div class="question-strip-body">
+              <span class="question-strip-label">
+                <span class="question-dot"></span>Current Question
+              </span>
+              <p id="current-question-text" class="question-text">Waiting for the interview to begin…</p>
+            </div>
+          </div>
+
+          <!-- Mic controls — embedded at bottom, no separate bar feel -->
+          <div class="mic-bar">
+            <div class="mic-bar-left">
+              <div class="mic-state-area">
+                <div id="waveform" class="waveform">
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                </div>
+                <span class="mic-listen-label">Listening…</span>
+              </div>
+            </div>
+            <div class="mic-bar-center">
+              <div class="mic-btn-wrapper">
+                <button id="mic-btn" class="mic-btn" disabled aria-label="Toggle microphone">
+                  <svg id="mic-icon-svg" class="mic-icon-svg" width="24" height="24" viewBox="0 0 22 22" fill="none">
+                    <rect x="7" y="1" width="8" height="12" rx="4" fill="currentColor"/>
+                    <path d="M3 10a8 8 0 0016 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="11" y1="18" x2="11" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="7" y1="21" x2="15" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span id="mic-icon" class="mic-icon sr-only">🎤</span>
+                  <span id="mic-status" class="mic-status-text sr-only">Mic Off</span>
+                </button>
+                <div class="mic-pulse-ring" id="mic-pulse-ring"></div>
+              </div>
+            </div>
+            <div class="mic-bar-right">
+              <button id="end-interview-btn-2" class="end-btn-inline">
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                  <rect x="2" y="2" width="10" height="10" rx="2" fill="currentColor"/>
+                </svg>
+                End
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT (25%) — Live captions transcript -->
+      <div class="interview-right">
+        <div class="transcript-header">
+          <h3 class="transcript-title">Live Captions</h3>
+          <span id="transcript-count" class="transcript-count">0</span>
+        </div>
+        <div id="conversation-log" class="transcript-log"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================================================
+       LEGACY HIDDEN — preserved so existing JS references don't break
+  =================================================================== -->
+  <div style="display:none" aria-hidden="true">
+    <select id="transport-select"><option value="smallwebrtc">SmallWebRTC</option></select>
+    <button id="connect-btn">Connect</button>
+    <div id="events-log"></div>
+    <!-- Legacy sidebar stubs so JS doesn't throw on getElementById -->
+    <div id="sidebar"></div>
+    <div id="sidebar-backdrop"></div>
+    <button id="sidebar-close-btn"></button>
+    <button id="hamburger-btn-setup"></button>
+    <button id="hamburger-btn-interview"></button>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+
+</html>
