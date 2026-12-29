@@ -1,134 +1,119 @@
-# 🎤 AI Interview Coach
+# AI Interview Coach
 
-A real-time **Speech-to-Speech AI Interview Platform** that simulates a realistic technical interview using modern AI technologies. The application conducts voice-based interviews, asks contextual follow-up questions based on a Job Description (and optionally a resume), and responds naturally using AI-generated speech.
+A real-time, speech-to-speech AI mock interview application that generates role-specific questions from a job description and adapts its follow-up questions to the candidate's answers.
 
-Instead of interacting through text, candidates communicate with the interviewer completely through voice, creating an interview experience similar to speaking with a human recruiter.
+The application uses a streaming STT → LLM → TTS pipeline, with two-way WebRTC audio, a virtual interviewer named Alex, and live conversation captions.
 
----
+## Features
 
-## ✨ Features
+- Voice-based mock interviews with contextual follow-up questions.
+- Job-description-driven prompt generation.
+- Three interviewer personalities: friendly, professional (decent), and strict.
+- Interview duration options: 15, 30, 45, or 60 minutes, with a client-side countdown.
+- Live captions, microphone controls, interview progress indicators, and an animated interviewer avatar.
+- Voice activity detection and turn detection using Silero VAD and Pipecat Smart Turn.
+- Stage-level diagnostic logging for speech recognition, LLM responses, speech synthesis, and outgoing WebRTC audio.
 
-* 🎙️ Real-time Speech-to-Speech Interview
-* 🤖 AI-powered interviewer with natural conversations
-* 📄 Job Description based interview generation
-* 📑 Optional Resume Upload for personalized questions
-* 🎯 Dynamic follow-up questions based on previous responses
-* 🗣️ Natural AI voice responses
-* 🎥 Animated interviewer avatar
-* ⚡ Low-latency WebRTC communication
-* 💬 Context-aware conversation using LLMs
+## Demo
 
----
+[Watch the project demonstration on LinkedIn](https://www.linkedin.com/posts/abhinav-kesarwani_ai-machinelearning-generativeai-activity-7480226681929154560-0qpu)
 
-## 🛠️ Tech Stack
+## Technology Stack
 
-### Frontend
+| Component | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, vanilla JavaScript, Vite |
+| Browser voice transport | Pipecat Client JS, SmallWebRTC |
+| Backend | Python 3.11+, Pipecat, FastAPI, Uvicorn, aiohttp |
+| Speech-to-text | Deepgram |
+| Language model | Groq (Llama 3.3 70B Versatile) |
+| Text-to-speech | Cartesia (Sonic 2) |
+| Turn detection | Silero VAD, Local Smart Turn v3 |
+| Animation and diagnostics | Pillow, Loguru, asyncio |
 
-* React
-* Vite
-* JavaScript
-* WebRTC
+## System Architecture
 
-### Backend
-
-* Python
-* FastAPI
-* Pipecat
-
-### AI Services
-
-* Deepgram (Speech-to-Text)
-* Groq LLM
-* Cartesia (Text-to-Speech)
-
-### Other Technologies
-
-* AsyncIO
-* WebSockets
-* PIL
-* Loguru
-
----
-
-## 🏗️ System Architecture
-
-```text
-Candidate
-     │
-     ▼
-Browser (React + WebRTC)
-     │
-     ▼
-FastAPI Backend
-     │
-     ▼
-Deepgram STT
-     │
-     ▼
-Groq LLM
-     │
-     ▼
-Cartesia TTS
-     │
-     ▼
-WebRTC Audio Stream
-     │
-     ▼
-Candidate hears AI Interviewer
+```mermaid
+flowchart TD
+    A["Browser: microphone, captions and avatar"]
+    B["aiohttp configuration API :7861"]
+    C["Local interview configuration"]
+    D["FastAPI / SmallWebRTC :7860"]
+    E["Deepgram STT"]
+    F["Groq LLM + conversation context"]
+    G["Cartesia TTS"]
+    H["Audio and avatar output"]
+    A -->|Personality + job description| B
+    B --> C
+    C -->|System prompt| F
+    A -->|Session signaling and WebRTC audio| D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H -->|WebRTC| A
 ```
 
----
+1. The browser submits the selected interviewer personality and job description to the configuration service.
+2. The backend builds the interviewer's system prompt using the saved configuration.
+3. FastAPI handles session registration and WebRTC signaling; SmallWebRTC carries live audio.
+4. Deepgram transcribes the candidate's speech. Pipecat maintains conversation context and Groq generates the next question or follow-up.
+5. Cartesia synthesizes the response, which is streamed back to the browser. The interface displays captions and the animated interviewer.
 
-## 🚀 How It Works
-
-1. Enter the Job Description.
-2. (Optional) Upload your resume.
-3. Start the interview.
-4. Speak naturally with the AI interviewer.
-5. Your speech is converted into text using Deepgram.
-6. Groq LLM analyzes the conversation and generates contextual interview questions.
-7. Cartesia converts the response into natural speech.
-8. The interviewer responds in real time while maintaining conversational context.
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-AI-Interview-Coach
-│
+AI_Interview_Coach/
 ├── client/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── src/
+│       ├── app.js
+│       ├── config.js
+│       └── style.css
 ├── server/
 │   ├── assets/
 │   ├── bot.py
 │   ├── config_manager.py
 │   ├── config_server.py
 │   ├── interview_config.json
-│   ├── requirements.txt
-│   └── .env
-│
-├── README.md
-└── .gitignore
+│   └── pyproject.toml
+├── image.png
+└── README.md
 ```
 
----
+## Getting Started
 
-## ⚙️ Installation
+### Prerequisites
 
-### Clone the repository
+- Python 3.11 or newer and [uv](https://docs.astral.sh/uv/)
+- Node.js and npm (a version compatible with Vite 7)
+- A browser with WebRTC and microphone access
+- API keys for Deepgram, Groq, and Cartesia
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/AI-Interview-Coach.git
-cd AI-Interview-Coach
+git clone https://github.com/AbhiKesarwani/AI_Interview_Coach.git
+cd AI_Interview_Coach
 ```
 
----
+### 2. Configure the backend
 
-### Backend
+Create a local file named `server/.env`:
+
+```env
+DEEPGRAM_API_KEY=your_deepgram_key
+GROQ_API_KEY=your_groq_key
+CARTESIA_API_KEY=your_cartesia_key
+```
+
+Keep this file out of version control. The repository currently has no tracked `.gitignore`; add `/server/.env` and `/client/.env.local` to your local `.git/info/exclude` before staging files. Do not commit API keys or modifications to `interview_config.json` containing personal interview data.
+
+### 3. Start the backend
+
+From the repository root:
 
 ```bash
 cd server
@@ -136,85 +121,76 @@ uv sync
 uv run bot.py
 ```
 
----
+`bot.py` starts both backend services. Do not start `config_server.py` separately.
 
-### Frontend
+### 4. Start the frontend
+
+In a second terminal, from the repository root:
 
 ```bash
 cd client
-npm install
+npm ci
 npm run dev
 ```
 
----
+Open [http://localhost:5173](http://localhost:5173) and allow microphone access. If Vite selects a different port, use the URL printed in the terminal.
 
-## 🔑 Environment Variables
+### Local services
 
-Create a `.env` file inside the `server` directory.
+| Service | Default address |
+| --- | --- |
+| Vite frontend | `http://localhost:5173` |
+| WebRTC server | `http://localhost:7860` |
+| Configuration server | `http://localhost:7861` |
+
+The frontend uses these backend URLs by default. To override them, create `client/.env.local`:
 
 ```env
-DEEPGRAM_API_KEY=your_key
-
-GROQ_API_KEY=your_key
-
-CARTESIA_API_KEY=your_key
+VITE_BOT_START_URL=http://localhost:7860/start
+VITE_CONFIG_SERVER_URL=http://localhost:7861
 ```
 
----
+### Run an interview
 
-## 🎬 Demo Workflow
+1. Choose the interviewer's personality and session duration.
+2. Enter a job description of at least 50 characters.
+3. Start the interview and grant microphone permission.
+4. Answer the spoken questions and follow the live captions.
+5. End the session manually or wait for the countdown to finish.
 
-1. Select interviewer personality.
-2. Paste a Job Description.
-3. (Optional) Upload a resume.
-4. Start Interview.
-5. Answer interview questions through voice.
-6. Receive AI-generated spoken responses.
+### Troubleshooting
 
----
+- Check that both [WebRTC health](http://localhost:7860/health) and [configuration health](http://localhost:7861/health) respond.
+- Confirm the three API keys are configured and the browser has microphone permission.
+- If audio fails, inspect the backend STT, LLM, TTS, and WebRTC diagnostic logs and the browser console.
 
-## 📸 Screenshots
-<img width="1866" height="905" alt="image" src="https://github.com/user-attachments/assets/befbde21-7f3c-4fb9-b2b5-d9ed90f42bec" />  
+## Screenshots
 
-<img width="1852" height="900" alt="image" src="https://github.com/user-attachments/assets/e34b340a-a6f5-4efd-b47f-03f1d5cd8e7d" />
+<img width="1866" height="905" alt="AI Interview Coach screenshot 1" src="https://github.com/user-attachments/assets/befbde21-7f3c-4fb9-b2b5-d9ed90f42bec" />  
 
-<img width="1885" height="911" alt="image" src="https://github.com/user-attachments/assets/80174680-4d49-4525-a786-fd612e9ed49e" />
+<img width="1852" height="900" alt="AI Interview Coach screenshot 2" src="https://github.com/user-attachments/assets/e34b340a-a6f5-4efd-b47f-03f1d5cd8e7d" />
 
----
+<img width="1885" height="911" alt="AI Interview Coach screenshot 3" src="https://github.com/user-attachments/assets/80174680-4d49-4525-a786-fd612e9ed49e" />
 
-## 🎥 Demo Video
+## Current Limitations and Roadmap
 
-Link:- https://www.linkedin.com/posts/abhinav-kesarwani_ai-machinelearning-generativeai-activity-7480226681929154560-0qpu?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEIUa9IB1N78githf0Fv8-dUSg7-hw3D9hI
+- **Resume processing:** The UI includes a resume file picker, but resume parsing, uploading to the backend, and resume-based personalization are not implemented yet.
+- **Job context:** The prompt builder uses the first 1,500 characters of the job description.
+- **Local prototype:** Interview configuration is stored in a shared local JSON file; session configuration is not isolated for concurrent users. The backend has no authentication and is intended for local development, not public production deployment.
+- **AI services:** Speech and language processing depend on third-party APIs and an internet connection. Low-latency streaming is a design goal, not a published latency benchmark.
 
----
+Planned improvements:
 
-## 🌟 Future Improvements
+- Resume parsing and personalized interview questions.
+- Structured feedback, scoring, and interview analytics.
+- Coding interviews and multilingual conversations.
+- User authentication, session history, and recording/playback.
+- Production deployment with isolated sessions and appropriate security controls.
 
-* Interview feedback and scoring
-* Technical coding interviews
-* Multi-language support
-* Emotion and sentiment analysis
-* Interview analytics dashboard
-* Authentication and user history
-* Interview recording and playback
-* Cloud deployment
+## Author
 
----
-
-## ⚠️ Note
-
-This project uses third-party AI services (Deepgram, Groq, and Cartesia) that require API keys. For this reason, a public live deployment is not provided. The application can be run locally after configuring the required environment variables.
-
----
-
-## 👨‍💻 Author
-
-**Abhinav Kesarwani**
-
-B.Tech – Artificial Intelligence & Data Science
-
+**Abhinav Kesarwani**  
+B.Tech in Artificial Intelligence and Data Science  
 Gati Shakti Vishwavidyalaya
 
-GitHub: https://github.com/AbhiKesarwani
-
-LinkedIn: https://www.linkedin.com/in/abhinav-kesarwani/
+[Portfolio](https://www.abhinavkesarwani.live/) · [GitHub](https://github.com/AbhiKesarwani) · [LinkedIn](https://www.linkedin.com/in/abhinav-kesarwani/)
